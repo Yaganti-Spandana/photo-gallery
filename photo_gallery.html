@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Photo Gallery</title>
+</head>
+<body>
+
+<h1 class="title">PHOTO GALLERY</h1>
+<div class="row move-left">
+    <div class="photo"><img src="https://picsum.photos/400?random=1"></div>
+    <div class="photo"><img src="https://picsum.photos/400?random=2"></div>
+    <div class="photo"><img src="https://picsum.photos/400?random=3"></div>
+    <div class="photo"><img src="https://picsum.photos/400?random=4"></div>
+</div>
+<div class="row move-right">
+    <div class="photo"><img src="https://picsum.photos/400?random=5"></div>
+    <div class="photo"><img src="https://picsum.photos/400?random=6"></div>
+    <div class="photo"><img src="https://picsum.photos/400?random=7"></div>
+    <div class="photo"><img src="https://picsum.photos/400?random=8"></div>
+</div>
+<div class="row move-left">
+    <div class="photo"><img src="https://picsum.photos/400?random=9"></div>
+    <div class="photo"><img src="https://picsum.photos/400?random=10"></div>
+    <div class="photo"><img src="https://picsum.photos/400?random=11"></div>
+    <div class="photo"><img src="https://picsum.photos/400?random=12"></div>
+</div>
+
+<style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+        font-family: Cambria, serif;
+        background-color: cornsilk;
+        padding: 20px;
+    }
+
+    .title {
+        text-align: center;
+        margin-bottom: 30px;
+        font-size: 2.5rem;
+        color: chocolate;
+    }
+    .row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 40px;
+    margin-bottom: 50px;
+    animation-duration: 1s; 
+    animation-iteration-count: infinite;
+    animation-direction: alternate;
+    animation-timing-function: ease-in-out;
+}
+    .row:hover {
+        animation-play-state: paused;
+    }
+
+    .photo {
+        border-radius: 200px;
+        overflow: hidden;
+        border: 4px solid white;
+        box-shadow: 0 5px 20px rgba(0,0,0,0.4);
+        cursor: pointer;
+        
+    }
+
+    .photo img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        
+    }
+
+    .photo :hover {
+        transform: scale(1.1);
+        transition: 3s;
+    }
+    @keyframes leftToRight {
+        0% { transform: translateX(-30px); }
+        100% { transform: translateX(30px); }
+    }
+
+    @keyframes rightToLeft {
+        0% { transform: translateX(30px); }
+        100% { transform: translateX(-30px); }
+    }
+    .move-left {
+        animation-name: leftToRight;
+    }
+
+    .move-right {
+        animation-name: rightToLeft;
+    }
+
+</style>
+
+</body>
+</html>
